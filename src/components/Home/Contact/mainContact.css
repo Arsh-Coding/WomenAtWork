@@ -1,39 +1,169 @@
+/* ---------------------------------------------------------------
+   Contact page
+---------------------------------------------------------------- */
 .main-contact-container {
-  display: grid;
   position: relative;
-  top: 10vh;
+  display: grid;
   width: 100%;
-  /* justify-content: ; */
-  gap: 5vh;
-  /* text-align: center; */
+  gap: 0;
+  font-family: "Noto Sans", sans-serif;
 }
+
+/* Hero: illustration on the right, copy on the left */
 .contact-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100vw;
+  height: auto;
+  min-height: clamp(340px, 34vw, 500px);
+  margin: 60px 0 0 calc(50% - 50vw);
+  padding: 0 10vw;
+  overflow: hidden;
+  background-color: #feeafc;
   background-image: url("/contactHero.png");
   background-repeat: no-repeat;
-  background-size: cover;
-  padding: 10vw 0;
-  width: 100vw;
-  margin-left: calc(-50vw + 49%);
-  height: 55vh;
+  background-size: auto 100%;
+  background-position: right center;
 }
-.contact-hero-heading {
-  /* margin-left: 10vw; */
-}
-.contact-hero-heading::after {
-  display: block;
+
+/* soft fade into the page below */
+.contact-hero::after {
   content: "";
-  background-color: rgba(191, 73, 179, 1);
-  width: 10%;
-  height: 5px;
-  margin-bottom: 10px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 100%);
+  pointer-events: none;
 }
+
 .text-contact {
-  width: 35vw;
-  padding-left: 11.2%;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  padding: 0;
+  animation: contactFadeUp 0.9s var(--wiw-ease) both;
 }
+
+.text-contact p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--wiw-muted);
+}
+
+.contact-hero-heading {
+  margin-bottom: 18px;
+  font-family: "Zilla Slab", serif;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--wiw-ink);
+}
+
+.contact-hero-heading::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin: 14px 0 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--wiw-primary), var(--wiw-primary-light));
+}
+
+/* Intro block */
 .middle-contact-text {
+  max-width: 760px;
+  margin: 88px auto 0;
   text-align: center;
 }
+
+.middle-contact-text h2 {
+  margin-bottom: 16px;
+  font-family: "Zilla Slab", serif;
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--wiw-ink);
+}
+
 .middle-contact-text p {
   width: 100%;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--wiw-muted);
+}
+
+/* the shared contact section needs less top space here */
+.main-contact-container .contacts {
+  padding-top: 72px;
+}
+
+@keyframes contactFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------------------------------------------------------
+   Responsive
+---------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .text-contact {
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* illustration drops behind a light wash so the copy stays readable */
+  .contact-hero {
+    min-height: 360px;
+    padding: 48px 8vw;
+    background-position: 75% center;
+  }
+
+  .contact-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(254, 234, 252, 0.97) 0%,
+      rgba(254, 234, 252, 0.93) 70%,
+      rgba(254, 234, 252, 0.78) 100%
+    );
+  }
+
+  .text-contact {
+    max-width: none;
+  }
+
+  .text-contact p {
+    font-size: 15px;
+  }
+
+  .middle-contact-text {
+    margin-top: 64px;
+  }
+
+  .middle-contact-text p {
+    font-size: 15px;
+  }
+
+  .main-contact-container .contacts {
+    padding-top: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-contact {
+    animation: none;
+  }
 }

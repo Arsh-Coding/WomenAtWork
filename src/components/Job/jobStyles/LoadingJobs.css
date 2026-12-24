@@ -1,42 +1,56 @@
+/* Skeleton rows shaped like the job cards they stand in for */
 .loading-jobs-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-  padding: 20px;
+  display: grid;
+  gap: 14px;
+  margin-top: 48px;
+  margin-left: calc(280px + 32px);
 }
 
 .loading-job-card {
-  width: 300px;
-  height: 150px;
-  padding: 20px;
+  position: relative;
+  display: grid;
+  gap: 12px;
+  height: auto;
+  padding: 24px 24px 24px 96px;
+  border: 1px solid var(--wiw-border);
+  border-radius: 20px;
   background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+/* avatar placeholder */
+.loading-job-card::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #f7eef7 25%, #fbf5fb 50%, #f7eef7 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
 }
 
 .shimmer {
-  background: linear-gradient(90deg, #eeeeee 25%, #dddddd 50%, #eeeeee 75%);
+  background: linear-gradient(90deg, #f3ecf4 25%, #fbf7fb 50%, #f3ecf4 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite linear;
 }
 
 .loading-title {
-  width: 70%;
-  height: 20px;
-  margin-bottom: 15px;
+  width: 40%;
+  height: 18px;
   border-radius: 6px;
 }
 
 .loading-lines {
-  width: 100%;
+  width: 70%;
   height: 12px;
-  margin-bottom: 10px;
   border-radius: 6px;
 }
 
 .loading-lines.short {
-  width: 60%;
+  width: 45%;
 }
 
 @keyframes shimmer {
@@ -45,5 +59,18 @@
   }
   100% {
     background-position: 200% 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .loading-jobs-container {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer,
+  .loading-job-card::before {
+    animation: none;
   }
 }

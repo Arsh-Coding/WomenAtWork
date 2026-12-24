@@ -53,19 +53,30 @@ const MainJob = () => {
     dispatch(fetchJobs(params));
   }, [dispatch, page, filters]);
 
-  // Fetch categories only once (you can move this to a slice later)
+  // Fetch filter options (categories + job types) from the DB once
   const [categories, setCategories] = useState([]);
+  const [jobTypes, setJobTypes] = useState([]);
   useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        const response = await httpGet(URLS.categories);
-        const jobList = response.jobs;
-        setCategories(jobList);
-      } catch (error) {
-        console.error("Error fetching categories", error);
+    // Load each independently so one failing endpoint doesn't blank the other
+    const fetchFilterOptions = async () => {
+      const [categoryResult, jobTypeResult] = await Promise.allSettled([
+        httpGet(URLS.categories),
+        httpGet(URLS.jobTypes),
+      ]);
+      if (categoryResult.status === "fulfilled") {
+        const data = categoryResult.value;
+        setCategories(Array.isArray(data) ? data : []);
+      } else {
+        console.error("Error fetching categories", categoryResult.reason);
+      }
+      if (jobTypeResult.status === "fulfilled") {
+        const data = jobTypeResult.value;
+        setJobTypes(Array.isArray(data) ? data : []);
+      } else {
+        console.error("Error fetching job types", jobTypeResult.reason);
       }
     };
-    fetchCategories();
+    fetchFilterOptions();
   }, []);
 
   // Auto-correct if page is too high
@@ -80,6 +91,7 @@ const MainJob = () => {
   return (
     <div className="job-search-container">
       <div className="job-Heading">
+        <span className="job-Heading-eyebrow">Job Search</span>
         <h1>Find Your Dream Job Now</h1>
         <p>5 Lakh+ jobs for you to explore</p>
       </div>
@@ -96,6 +108,9 @@ const MainJob = () => {
           totalPages={totalPages}
           filters={sideFilters}
           setFilters={setSideFilters}
+          searchFilters={filters}
+          categories={categories}
+          jobTypes={jobTypes}
         />
       )}
       {/* {totalPages > 1 && (

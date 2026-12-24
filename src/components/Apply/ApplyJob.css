@@ -44,6 +44,26 @@
 .final-apply:hover {
   background-color: #9c2a92;
 }
+
+/* job past its visibility period */
+.final-apply:disabled,
+.final-apply:disabled:hover {
+  background-color: #d9cfdc;
+  color: #5f5664;
+  cursor: not-allowed;
+}
+
+.apply-expired {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+}
+
+.apply-expired p {
+  margin: 0;
+  color: #6b6b76;
+  font-size: 13px;
+}
 .job-details ul {
   margin-left: 1vw;
 }

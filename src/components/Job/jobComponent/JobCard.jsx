@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { Toast } from "primereact/toast";
 import { useSelector } from "react-redux";
+import { MapPin, Wifi, Building2, Briefcase, Wallet } from "lucide-react";
 import "../jobStyles/JobCard.css";
 import { apiEndpoint } from "../../../services/urls";
 
@@ -124,25 +125,74 @@ const JobCard = ({ job }) => {
   // console.log("applied date: ", userProfile?.appliedJobs?.length);
   const isOwnJob = isEmployer && jobCompany === userCompanyId;
 
+  const initial = (job.title || "?").trim().charAt(0).toUpperCase();
+  // past its plan's visibility period: still listed, but closed
+  const isExpired =
+    Boolean(job.expiresAt) && new Date(job.expiresAt) <= new Date();
+
   return (
-    <div className={`job-card ${job.featured ? "featured" : ""}`}>
+    <div
+      className={`job-card ${job.featured && !isExpired ? "featured" : ""} ${
+        isExpired ? "is-expired" : ""
+      }`}
+    >
       <Toast ref={toast} />
+      <div className="job-card-avatar" aria-hidden="true">
+        {initial}
+      </div>
       <div className="job-card-details">
-        <h4>{job.title}</h4>
+        <div className="job-card-title-row">
+          <h4>{job.title}</h4>
+          {isExpired ? (
+            <span className="job-badge-expired">Expired</span>
+          ) : (
+            job.featured && <span className="job-badge-featured">Featured</span>
+          )}
+        </div>
         <div className="job-class-minor-detail">
-          <p>{job.location}</p>
-          <p>{job.remote ? "Remote" : "On-site"}</p>
+          {job.location && (
+            <span className="job-chip">
+              <MapPin size={14} aria-hidden="true" />
+              {job.location}
+            </span>
+          )}
+          <span className="job-chip">
+            {job.remote ? (
+              <Wifi size={14} aria-hidden="true" />
+            ) : (
+              <Building2 size={14} aria-hidden="true" />
+            )}
+            {job.remote ? "Remote" : "On-site"}
+          </span>
+          {job.jobType && (
+            <span className="job-chip">
+              <Briefcase size={14} aria-hidden="true" />
+              {job.jobType}
+            </span>
+          )}
+          {job.salary && (
+            <span className="job-chip job-chip-salary">
+              <Wallet size={14} aria-hidden="true" />
+              {job.salary}
+            </span>
+          )}
         </div>
       </div>
       <div className="button-job-container">
         {!isAppliedPage && !isEmployer ? (
           <>
             <p className="date-posted">{dateOnly}</p>
-            <button onClick={handleApply}>Apply</button>
+            {isExpired ? (
+              <button onClick={handleDetails}>View</button>
+            ) : (
+              <button onClick={handleApply} className="job-btn-primary">
+                Apply
+              </button>
+            )}
           </>
         ) : isOwnJob ? (
           <>
-            <p className="date-posted">{`Posted on: ${dateOnly}`}</p>
+            <p className="date-posted">{`Posted ${dateOnly}`}</p>
             <button onClick={handleDetails}>Edit</button>
             <button onClick={handleRemove} className="remove-btn">
               Remove Job
@@ -150,7 +200,11 @@ const JobCard = ({ job }) => {
           </>
         ) : !isEmployer ? (
           <>
-            <p className="date-posted">{dateOnly}</p>
+            <p className="date-posted">
+              {appliedDate
+                ? `Applied ${appliedDate.replace(/^Today$/, "today")}`
+                : dateOnly}
+            </p>
             <button onClick={handleApply}>View</button>
           </>
         ) : (

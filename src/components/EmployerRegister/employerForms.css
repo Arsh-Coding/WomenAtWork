@@ -1,0 +1,489 @@
+/* ---------------------------------------------------------------
+   Employer forms: Company Information + Post / Edit Job.
+   Same inputs and buttons as the Edit Profile form (Profile.css).
+---------------------------------------------------------------- */
+.emp-form {
+  width: 100%;
+  max-width: 960px;
+  /* the navbar is absolutely positioned and 60px tall */
+  margin: 100px auto 48px;
+  overflow: hidden;
+  border: 1px solid var(--wiw-border);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--wiw-shadow-sm);
+  font-family: "Noto Sans", sans-serif;
+  text-align: left;
+}
+
+/* inside the dashboard shell the column already sets the width */
+:is(.company-dashboard-content, .jobs-manager-form) .emp-form {
+  max-width: none;
+  margin: 0;
+}
+
+.emp-form-head {
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--wiw-border);
+  background: linear-gradient(90deg, var(--wiw-primary-soft) 0%, #fff 75%);
+}
+
+.emp-form-head h2 {
+  margin: 0;
+  color: var(--wiw-ink);
+  font-family: "Zilla Slab", serif;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.emp-form-head p {
+  margin: 6px 0 0;
+  color: var(--wiw-muted);
+  font-size: 13px;
+}
+
+.emp-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 20px;
+  padding: 28px;
+}
+
+.emp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.emp-field--full {
+  grid-column: 1 / -1;
+}
+
+.emp-field > label {
+  margin: 0;
+  color: var(--wiw-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* the required-field asterisk */
+.emp-field > label > span[aria-hidden="true"] {
+  color: var(--wiw-primary);
+}
+
+.emp-form :is(input:not([type="checkbox"]), select, textarea) {
+  width: 100%;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--wiw-border);
+  border-radius: 12px;
+  background-color: #fcf9fd;
+  color: var(--wiw-ink);
+  font-family: "Noto Sans", sans-serif;
+  font-size: 14px;
+  outline: none;
+  box-shadow: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.emp-form :is(input:not([type="checkbox"]), select) {
+  height: 48px;
+}
+
+.emp-form textarea {
+  min-height: 96px;
+  padding: 12px 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.emp-form select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23bf49b3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+.emp-form :is(input:not([type="checkbox"]), select, textarea)::placeholder {
+  color: #a9a3ad;
+}
+
+.emp-form :is(input:not([type="checkbox"]), select, textarea):hover {
+  border-color: var(--wiw-primary-light);
+}
+
+.emp-form :is(input:not([type="checkbox"]), select, textarea):focus {
+  border-color: var(--wiw-primary);
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(191, 73, 179, 0.14);
+}
+
+.emp-form select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Company Address: country / state / city */
+.emp-location {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.emp-location legend {
+  margin: 0 0 6px;
+  padding: 0;
+  color: var(--wiw-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.emp-location-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 20px;
+}
+
+.emp-location .emp-hint {
+  margin-top: 8px;
+  padding: 0;
+}
+
+/* react-select (categories) */
+/* overrides the global .select__control rule in Job/MainJob.css
+   (300px cap, fixed height, !important border) */
+.emp-select .select__control {
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  min-height: 48px;
+  border: 1px solid var(--wiw-border) !important;
+  border-radius: 12px;
+  background: #fcf9fd;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.emp-select .select__control:hover {
+  border-color: var(--wiw-primary-light) !important;
+}
+
+.emp-select .select__control--is-focused,
+.emp-select .select__control--is-focused:hover {
+  border-color: var(--wiw-primary) !important;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(191, 73, 179, 0.14);
+}
+
+/* let chosen categories wrap onto new lines */
+.emp-select .select__value-container {
+  flex-wrap: wrap !important;
+  overflow: visible !important;
+  gap: 4px;
+  padding: 4px 10px;
+}
+
+.emp-select .select__placeholder {
+  color: #a9a3ad;
+  font-size: 14px;
+}
+
+.emp-select .select__input-container {
+  margin: 0;
+  padding: 0;
+}
+
+.emp-select .select__input-container input {
+  height: auto !important;
+  box-shadow: none !important;
+}
+
+.emp-select .select__multi-value {
+  border-radius: 999px;
+  background: var(--wiw-primary-soft);
+}
+
+.emp-select .select__multi-value__label {
+  padding: 3px 4px 3px 10px;
+  color: var(--wiw-primary-deep);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.emp-select .select__multi-value__remove {
+  border-radius: 0 999px 999px 0;
+  color: var(--wiw-primary);
+  cursor: pointer;
+}
+
+.emp-select .select__multi-value__remove:hover {
+  background: var(--wiw-primary-light);
+  color: #fff;
+}
+
+.emp-select .select__indicator-separator {
+  background-color: var(--wiw-border);
+}
+
+.emp-select .select__dropdown-indicator,
+.emp-select .select__clear-indicator {
+  color: var(--wiw-primary);
+}
+
+.emp-select .select__menu {
+  z-index: 20;
+  overflow: hidden;
+  border: 1px solid var(--wiw-border);
+  border-radius: 12px;
+  box-shadow: var(--wiw-shadow-md);
+}
+
+.emp-select .select__option {
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.emp-select .select__option--is-focused {
+  background: var(--wiw-primary-soft);
+}
+
+.emp-select .select__option--is-selected {
+  background: var(--wiw-primary);
+}
+
+/* Remote / Featured */
+.emp-toggles {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.emp-field > label.emp-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border: 1px solid var(--wiw-border);
+  border-radius: 999px;
+  background: #fcf9fd;
+  color: var(--wiw-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.emp-check:has(input:checked) {
+  border-color: var(--wiw-primary-light);
+  background: var(--wiw-primary-soft);
+  color: var(--wiw-primary-deep);
+}
+
+.emp-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--wiw-primary);
+  cursor: pointer;
+}
+
+.emp-check:has(input:focus-visible) {
+  outline: 2px solid var(--wiw-primary);
+  outline-offset: 2px;
+}
+
+/* role details */
+.emp-role {
+  margin: 0 28px 8px;
+  padding: 8px 0 0;
+  border: 1px solid var(--wiw-border);
+  border-radius: 20px;
+  background: #fcf9fd;
+}
+
+.emp-role legend {
+  margin-left: 16px;
+  padding: 0 8px;
+  color: var(--wiw-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.emp-hint {
+  margin: 0;
+  padding: 0 20px;
+  color: var(--wiw-muted);
+  font-size: 13px;
+}
+
+.emp-role .emp-form-grid {
+  padding: 16px 20px 20px;
+}
+
+.emp-role :is(textarea) {
+  background-color: #fff;
+}
+
+/* footer */
+.emp-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px 16px;
+  padding: 20px 28px;
+  border-top: 1px solid var(--wiw-border);
+}
+
+.emp-msg {
+  margin: 0 auto 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.emp-msg--ok {
+  color: #1f7a4d;
+}
+
+.emp-msg--error {
+  color: #c0304f;
+}
+
+.emp-form-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 170px;
+  height: 50px;
+  margin: 0;
+  padding: 0 32px;
+  border: none;
+  border-radius: 999px;
+  background: var(--wiw-gradient);
+  color: #fff;
+  font-family: "Noto Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--wiw-shadow-md);
+  transition: transform 0.25s var(--wiw-ease), box-shadow 0.25s var(--wiw-ease);
+}
+
+.emp-form-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 44px -16px rgba(142, 47, 134, 0.55);
+}
+
+.emp-form-submit:focus-visible {
+  outline: 2px solid var(--wiw-primary-deep);
+  outline-offset: 3px;
+}
+
+/* membership: usage line, limit notice, locked Featured */
+.emp-plan-usage {
+  margin: 6px 0 0 !important;
+  color: var(--wiw-primary-deep) !important;
+  font-weight: 600;
+}
+
+.emp-plan-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin: 20px 28px 0;
+  padding: 14px 18px;
+  border: 1px solid #f3c6d2;
+  border-radius: 14px;
+  background: #fff5f8;
+}
+
+.emp-plan-notice p {
+  margin: 0;
+  color: #8a1f3d;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.emp-plan-link {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--wiw-gradient);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.emp-field > label.emp-check.is-disabled {
+  background: #f6f2f7;
+  color: var(--wiw-muted);
+  cursor: not-allowed;
+}
+
+.emp-check.is-disabled input {
+  cursor: not-allowed;
+}
+
+.emp-hint--inline {
+  flex-basis: 100%;
+  padding: 0;
+}
+
+.emp-hint a {
+  color: var(--wiw-primary);
+  font-weight: 600;
+}
+
+.emp-form-submit:disabled {
+  background: #d9cfdc;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .emp-plan-notice {
+    margin: 16px 20px 0;
+  }
+
+  .emp-form {
+    margin: 84px auto 24px;
+  }
+
+  .emp-form-head,
+  .emp-form-grid,
+  .emp-form-actions {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .emp-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .emp-location-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .emp-role {
+    margin: 0 20px 8px;
+  }
+
+  .emp-role .emp-form-grid {
+    padding: 16px;
+  }
+
+  .emp-form-submit {
+    width: 100%;
+  }
+}

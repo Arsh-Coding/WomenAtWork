@@ -52,7 +52,8 @@ const ApplyJob = () => {
       toast.current.show({
         severity: "error",
         summary: "Error",
-        detail: "Failed to apply.",
+        // e.g. "Already applied to this job" or the job has expired
+        detail: e?.response?.data?.message || "Failed to apply.",
         life: 3000,
         position: "top-right",
       });
@@ -133,6 +134,13 @@ const ApplyJob = () => {
             >
               Update Job
             </button>
+          ) : job?.expiresAt && new Date(job.expiresAt) <= new Date() ? (
+            <div className="apply-expired">
+              <button className="final-apply" disabled>
+                Expired
+              </button>
+              <p>This job is no longer accepting applications.</p>
+            </div>
           ) : (
             <button className="final-apply" onClick={handleApply}>
               Apply

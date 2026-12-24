@@ -33,7 +33,7 @@ const JobsManager = () => {
       : [];
 
   if (!user || !companyId || !jobs) {
-    return <p className="submit-btn">Loading your posted jobs...</p>;
+    return <p className="jobs-manager-loading" role="status">Loading your posted jobs...</p>;
   }
   return (
     <>

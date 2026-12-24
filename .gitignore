@@ -23,3 +23,8 @@ pattern1.js
 *.njsproj
 *.sln
 *.sw?
+
+# environment files (contain keys)
+.env
+.env.*
+!.env.example

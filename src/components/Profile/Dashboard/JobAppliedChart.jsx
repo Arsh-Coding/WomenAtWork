@@ -9,7 +9,6 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import { Paper, Typography } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchCompanyById } from "../../../services/slices/companySlice";
 
@@ -83,28 +82,64 @@ const JobAppliedChart = () => {
     user && user.role === "employer"
       ? getJobsPostedCumulative(companyDetails?.jobsPosted || [])
       : getCumulativeJobData(user?.appliedJobs || []);
+  const isEmployer = user?.role === "employer";
+  const formatTick = (iso) =>
+    new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+
   return (
-    <>
-      <h2 style={{ margin: "25px 0 10px 5px" }}>Job Application Activity</h2>
-      <Paper elevation={3} style={{ padding: 20, marginTop: 30 }}>
-        <ResponsiveContainer width="100%" height={350}>
-          <LineChart data={chartData}>
-            <CartesianGrid stroke="#e0e0e0" />
-            <XAxis dataKey="date" />
-            <YAxis allowDecimals={false} />
-            <Tooltip />
+    <section className="dash-card dash-chart">
+      <div className="dash-card-head">
+        <h3>{isEmployer ? "Jobs posted over time" : "Your applications over time"}</h3>
+        <p>Running total</p>
+      </div>
+      {chartData.length === 0 ? (
+        <div className="dash-empty">
+          {isEmployer
+            ? "Jobs you post will show up here."
+            : "Jobs you apply to will show up here."}
+        </div>
+      ) : (
+        <ResponsiveContainer width="100%" height={280}>
+          <LineChart data={chartData} margin={{ top: 10, right: 12, bottom: 0, left: -18 }}>
+            <CartesianGrid stroke="#f0e9f1" vertical={false} />
+            <XAxis
+              dataKey="date"
+              tickFormatter={formatTick}
+              tick={{ fill: "#6b6b76", fontSize: 12 }}
+              axisLine={{ stroke: "#ece4ee" }}
+              tickLine={false}
+              tickMargin={10}
+            />
+            <YAxis
+              allowDecimals={false}
+              tick={{ fill: "#6b6b76", fontSize: 12 }}
+              axisLine={false}
+              tickLine={false}
+            />
+            <Tooltip
+              labelFormatter={formatTick}
+              formatter={(value) => [value, isEmployer ? "Jobs posted" : "Applications"]}
+              cursor={{ stroke: "#e7a2df", strokeDasharray: "4 4" }}
+              contentStyle={{
+                borderRadius: 12,
+                border: "1px solid #ece4ee",
+                boxShadow: "0 12px 30px -12px rgba(142,47,134,0.35)",
+                fontFamily: "Noto Sans, sans-serif",
+                fontSize: 13,
+              }}
+            />
             <Line
               type="monotone"
               dataKey="total"
-              stroke="#1976d2"
-              strokeWidth={3}
-              dot={{ r: 4 }}
-              activeDot={{ r: 6 }}
+              stroke="#bf49b3"
+              strokeWidth={2}
+              dot={{ r: 4, fill: "#bf49b3", stroke: "#fff", strokeWidth: 2 }}
+              activeDot={{ r: 6, fill: "#bf49b3", stroke: "#fff", strokeWidth: 2 }}
             />
           </LineChart>
         </ResponsiveContainer>
-      </Paper>
-    </>
+      )}
+    </section>
   );
 };
 

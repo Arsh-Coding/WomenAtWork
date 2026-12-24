@@ -37,17 +37,14 @@ const JobFilter = ({ initialFilters }) => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [categoryResponse, jobResponse] = await Promise.all([
+        // locations come from every job, not just the first page of results
+        const [categoryResponse, locationResponse] = await Promise.all([
           httpGet(URLS.categories),
-          httpGet(URLS.alljobs),
+          httpGet(URLS.jobLocations),
         ]);
-        // console.log(categoryResponse, "and ", jobResponse.jobs);
         setCategories(categoryResponse);
-        const uniqueLocations = [
-          ...new Set(jobResponse?.jobs.map((job) => job.location)),
-        ];
         setLocations(
-          uniqueLocations.map((loc) => ({ label: loc, value: loc }))
+          (locationResponse || []).map((loc) => ({ label: loc, value: loc }))
         );
       } catch (error) {
         console.error("Error fetching data:", error);

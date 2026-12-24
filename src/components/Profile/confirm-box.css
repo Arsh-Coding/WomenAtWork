@@ -1,11 +1,11 @@
 /* ConfirmDialog Container */
 .p-confirm-dialog {
-  border-radius: 10px;
+  border-radius: 20px;
   padding: 20px;
   max-width: 400px;
-  font-family: Arial, sans-serif;
+  font-family: "Noto Sans", sans-serif;
   background-color: #fff7fc;
-  border: 2px solid #bf49b3;
+  border: 1px solid #ece4ee;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
 
@@ -28,7 +28,7 @@
 
 /* Icon */
 .p-confirm-dialog .p-confirm-dialog-icon {
-  color: #e91e63;
+  color: #c0304f;
   font-size: 2rem;
   margin-right: 1rem;
 }
@@ -36,7 +36,7 @@
 /* Buttons */
 .p-confirm-dialog .p-confirm-dialog-accept,
 .p-confirm-dialog .p-confirm-dialog-reject {
-  border-radius: 5px;
+  border-radius: 999px;
   padding: 10px 20px;
   font-weight: bold;
   font-size: 0.9rem;
@@ -44,7 +44,7 @@
 
 /* Accept (Yes) Button */
 .p-confirm-dialog .p-confirm-dialog-accept {
-  background-color: #e91e63;
+  background-color: #c0304f;
   border: none;
 }
 
@@ -57,7 +57,7 @@
 
 /* Button Hover Effects */
 .p-confirm-dialog .p-confirm-dialog-accept:hover {
-  background-color: #c2185b;
+  background-color: #a3203f;
 }
 .p-confirm-dialog .p-confirm-dialog-reject:hover {
   background-color: #999;

@@ -1,101 +1,177 @@
+/* ---------------------------------------------------------------
+   Jobs page: filter sidebar
+---------------------------------------------------------------- */
 .filters-container {
-  width: 25vw;
-  position: relative;
-  top: -10vh;
-  /* padding: 1rem; */
-  /* border: 1px solid #ddd; */
-  /* border-radius: 5px; */
-  /* background-color: #fff; */
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  width: 100%;
+  padding: 22px;
+  border: 1px solid var(--wiw-border);
+  border-radius: 22px;
+  background: #fff;
+  font-family: "Noto Sans", sans-serif;
+  box-shadow: var(--wiw-shadow-sm);
+}
+
+.filters-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 16px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--wiw-border);
+}
+
+.filters-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--wiw-ink);
+}
+
+.filters-head h3 svg {
+  color: var(--wiw-primary);
+}
+
+.filters-clear {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 999px;
+  background: var(--wiw-primary-soft);
+  color: var(--wiw-primary-deep);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filters-clear:hover {
+  background: var(--wiw-primary);
+  color: #fff;
 }
 
 .filter-section {
-  width: 100%;
-  border: 0.1px solid rgba(195, 195, 195, 0.5);
-  box-shadow: 0px 0px 1px 0 rgba(0, 0, 0, 0.62);
-  border-radius: 12px;
-  padding: 1vh;
-  /* box-shadow: 1px 1px 2px 2px black; */
-  margin-bottom: 1.5rem;
+  padding: 16px 0 6px;
 }
 
-.filter-section h3 {
-  display: grid;
-  position: relative;
-  left: 20px;
-  margin: 0.5rem;
-  font-size: 1rem;
-  font-weight: 600;
-  color: #333;
+.filter-section + .filter-section {
+  border-top: 1px dashed var(--wiw-border);
 }
-.filter-section h3::after {
-  content: "";
-  position: relative;
-  top: 5px;
-  background-color: rgba(204, 204, 204, 0.34);
-  width: 90%;
-  height: 0.5px;
+
+.filter-section h4 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--wiw-muted);
 }
 
 .filter-list {
-  list-style: none;
-  padding: 0;
+  display: grid;
+  gap: 2px;
   margin: 0;
-  min-height: 350px;
+  padding: 0;
+  list-style: none;
 }
 
 .filter-list li {
-  margin-bottom: 0.5rem;
-  display: flex;
-  align-items: center;
+  margin: 0;
 }
 
 .filter-list label {
   display: flex;
-  font-size: 0.9rem;
-  color: #555;
-  cursor: pointer;
-  margin-left: 1rem;
   align-items: center;
-}
-
-input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
-  margin: 5px;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  color: var(--wiw-text);
+  font-size: 14px;
   cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-input[type="checkbox"]:checked {
-  accent-color: purple; /* Customizes checkbox color */
+.filter-list label:hover {
+  background: #faf6fb;
 }
-@media screen and (max-width: 768px) {
+
+.filter-list label.is-checked {
+  background: var(--wiw-primary-soft);
+  color: var(--wiw-primary-deep);
+  font-weight: 600;
+}
+
+/* custom checkbox, scoped to the filters (no longer global) */
+.filters-container input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid #cfc3d3;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.filters-container input[type="checkbox"]::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  margin-top: -2px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) scale(0);
+  transition: transform 0.15s ease;
+}
+
+.filters-container input[type="checkbox"]:checked {
+  border-color: var(--wiw-primary);
+  background: var(--wiw-primary);
+}
+
+.filters-container input[type="checkbox"]:checked::after {
+  transform: rotate(-45deg) scale(1);
+}
+
+.filters-container input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--wiw-primary);
+  outline-offset: 2px;
+}
+
+/* On smaller screens the filters become rows of tappable chips */
+@media screen and (max-width: 900px) {
   .filters-container {
-    width: 100%;
-  }
-
-  .filter-section {
-    padding: 1rem;
-    margin-bottom: 1rem;
-  }
-
-  .filter-section h3 {
-    font-size: 1.2rem;
-    text-align: center;
+    position: static;
+    padding: 18px;
   }
 
   .filter-list {
-    display: grid;
+    display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 30px;
-    min-height: fit-content;
-  }
-
-  .filter-list li {
-    margin: 0;
+    gap: 8px;
   }
 
   .filter-list label {
-    margin: 0;
+    padding: 7px 14px 7px 10px;
+    border: 1px solid var(--wiw-border);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 13px;
+  }
+
+  .filter-list label.is-checked {
+    border-color: rgba(191, 73, 179, 0.35);
   }
 }

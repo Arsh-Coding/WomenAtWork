@@ -15,6 +15,8 @@ export const URLS = {
   updateCompany: (id) => `${apiEndpoint}companies/${companyId}`,
   createOrUpdateCompany: `${apiEndpoint}companies`,
   alljobs: `${apiEndpoint}jobs/getJobs`,
+  jobTypes: `${apiEndpoint}jobs/job-types`,
+  jobLocations: `${apiEndpoint}jobs/locations`,
   postJob: `${apiEndpoint}jobs`,
   categories: `${apiEndpoint}categories`,
   createCompany: `${apiEndpoint}companies`,
@@ -40,4 +42,9 @@ export const URLS = {
 
   //plans
   plans: `${apiEndpoint}plans`,
+
+  // employer membership (Razorpay)
+  myMembership: `${apiEndpoint}membership/me`,
+  createMembershipOrder: `${apiEndpoint}membership/create-order`,
+  verifyMembershipPayment: `${apiEndpoint}membership/verify-payment`,
 };

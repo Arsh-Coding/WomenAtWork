@@ -1,4 +1,5 @@
 import React from "react";
+import { SlidersHorizontal } from "lucide-react";
 import "../jobStyles/Filters.css";
 
 const Filters = ({
@@ -6,49 +7,66 @@ const Filters = ({
   jobTypes = [],
   selectedFilters,
   onFilterChange,
+  onClear,
+  activeCount = 0,
 }) => {
   return (
-    <div className="filters-container">
+    <aside className="filters-container" aria-label="Filter jobs">
+      <div className="filters-head">
+        <h3>
+          <SlidersHorizontal size={18} aria-hidden="true" />
+          Filters
+        </h3>
+        {activeCount > 0 && onClear && (
+          <button type="button" className="filters-clear" onClick={onClear}>
+            Clear all
+          </button>
+        )}
+      </div>
+
       <div className="filter-section">
-        <h3>Category</h3>
+        <h4>Category</h4>
         <ul className="filter-list">
-          {categories.map((category) => (
-            <li key={category.id}>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={selectedFilters.categories.includes(
-                    category.id.toString()
-                  )}
-                  onChange={() =>
-                    onFilterChange("categories", category.id.toString())
-                  }
-                />
-                {category.name}
-              </label>
-            </li>
-          ))}
+          {categories.map((category) => {
+            const value = category.id.toString();
+            const checked = selectedFilters.categories.includes(value);
+            return (
+              <li key={category.id}>
+                <label className={checked ? "is-checked" : ""}>
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => onFilterChange("categories", value)}
+                  />
+                  <span>{category.name}</span>
+                </label>
+              </li>
+            );
+          })}
         </ul>
       </div>
 
       <div className="filter-section">
-        <h3>Job Type</h3>
+        <h4>Job Type</h4>
         <ul className="filter-list">
-          {jobTypes.map((type) => (
-            <li key={type}>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={selectedFilters.jobTypes.includes(type)}
-                  onChange={() => onFilterChange("jobTypes", type)}
-                />
-                {type}
-              </label>
-            </li>
-          ))}
+          {jobTypes.map((type) => {
+            const checked = selectedFilters.jobTypes.includes(type);
+            return (
+              <li key={type}>
+                <label className={checked ? "is-checked" : ""}>
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => onFilterChange("jobTypes", type)}
+                  />
+                  <span>{type}</span>
+                </label>
+              </li>
+            );
+          })}
         </ul>
       </div>
-    </div>
+    </aside>
   );
 };
 

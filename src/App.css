@@ -1,7 +1,35 @@
+:root {
+  /* Brand theme (same colors as before, collected in one place) */
+  --wiw-primary: #bf49b3;
+  --wiw-primary-dark: #a73c97;
+  --wiw-primary-deep: #8e2f86;
+  --wiw-primary-light: #e7a2df;
+  --wiw-primary-soft: #ffeffd;
+  --wiw-accent: #0b00a3;
+  --wiw-ink: #1f1f1f;
+  --wiw-text: #333333;
+  --wiw-muted: #6b6b76;
+  --wiw-border: #ece4ee;
+  --wiw-gradient: linear-gradient(135deg, #bf49b3 0%, #a73c97 100%);
+  --wiw-shadow-sm: 0 4px 14px rgba(31, 31, 31, 0.06);
+  --wiw-shadow-md: 0 18px 40px -18px rgba(142, 47, 134, 0.35);
+  --wiw-shadow-lg: 0 30px 60px -24px rgba(11, 0, 163, 0.22);
+  --wiw-radius: 20px;
+  --wiw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: clip;
 }
 h1 {
   font-family: Zilla Slab;

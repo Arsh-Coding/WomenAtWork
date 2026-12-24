@@ -69,7 +69,8 @@ const Profile = () => {
   const [countries, setCountries] = useState([]);
   const [states, setStates] = useState([]);
   const [cities, setCities] = useState([]);
-  const [jobs, setJobs] = useState([]);
+  // job categories offered for "Area of Expertise" (stored in jobDescription)
+  const [categories, setCategories] = useState([]);
 
   const userId = localStorage.getItem("userId");
 
@@ -80,7 +81,7 @@ const Profile = () => {
     }
     dispatch(fetchUserProfile());
     fetchCountries();
-    fetchAllJobs();
+    fetchCategories();
   }, [dispatch, navigate]);
 
   useEffect(() => {
@@ -440,15 +441,16 @@ const Profile = () => {
     }));
   }, []);
 
-  const fetchAllJobs = async () => {
+  // The same category list as the Jobs page "Area of expertise" filter.
+  // (Previously this loaded /jobs/getJobs, which returns { jobs, totalJobs },
+  // so the dropdown never had any options.)
+  const fetchCategories = async () => {
     try {
-      const jobsData = await httpGet(URLS.alljobs, {
-        headers: getAuthHeader(),
-      });
-      setJobs(jobsData || []);
+      const data = await httpGet(URLS.categories);
+      setCategories(Array.isArray(data) ? data : []);
     } catch (error) {
-      console.error("Error Fetching Jobs:", error);
-      setJobs([]);
+      console.error("Error Fetching Categories:", error);
+      setCategories([]);
     }
   };
 
@@ -518,12 +520,9 @@ const Profile = () => {
               <div className="profile-section_main">
                 <div className="profile-preview">
                   <img src={profile.imageUrl} alt="" width={125} />
-                  <div style={{ display: "grid", margin: "10px" }}>
+                  <div style={{ display: "grid" }}>
                     <p>JPEG or PNG 500x500px thumbnail</p>
-                    <label
-                      className="profile-button"
-                      style={{ cursor: "pointer", textAlign: "center" }}
-                    >
+                    <label className="profile-button">
                       Upload Image
                       <input
                         type="file"
@@ -534,6 +533,7 @@ const Profile = () => {
                     </label>
                   </div>
                 </div>
+                <h3>Personal Details</h3>
                 <div className="section-row">
                   <div className="form-entry">
                     <label>Full Name</label>
@@ -599,24 +599,36 @@ const Profile = () => {
                 {/* <div className="profile-section"> */}
                 <div className="section-row">
                   <div className="form-entry">
-                    <label>Job Description</label>
+                    {/* saved in the user's jobDescription field */}
+                    <label htmlFor="profile-job-description">
+                      Area of Expertise
+                    </label>
 
                     <select
+                      id="profile-job-description"
                       name="jobDescription"
                       value={profile.jobDescription}
                       onChange={handleChange}
                       disabled={isDisabled}
                     >
-                      <option value="">Select a job</option>
-                      {jobs.length > 0 ? (
-                        jobs.map((job) => (
-                          <option key={job._id} value={job._id}>
-                            {job.title} - {job.company}
+                      <option value="">Select your area of expertise</option>
+                      {/* keep a saved value that isn't a category (employers
+                          are saved as "employer") so it still shows */}
+                      {profile.jobDescription &&
+                        !categories.some(
+                          (c) => c.name === profile.jobDescription
+                        ) && (
+                          <option value={profile.jobDescription}>
+                            {profile.jobDescription === "employer"
+                              ? "Employer account"
+                              : profile.jobDescription}
                           </option>
-                        ))
-                      ) : (
-                        <option disabled>No jobs available</option>
-                      )}
+                        )}
+                      {categories.map((category) => (
+                        <option key={category.id} value={category.name}>
+                          {category.name}
+                        </option>
+                      ))}
                     </select>
                     <p className="error"></p>
                   </div>
@@ -708,7 +720,7 @@ const Profile = () => {
                 </div>
               </div>
               <div className="profile-section">
-                <h3 style={{ margin: "0" }}>Social Networks</h3>
+                <h3>Social Networks</h3>
                 <div className="section-row">
                   <div className="form-entry">
                     <label>Google</label>
@@ -753,9 +765,7 @@ const Profile = () => {
                 </div>
               </div>
               <div className="profile-section">
-                <h3 style={{ margin: "0", backgroundColor: "#e91e63" }}>
-                  Password & Security
-                </h3>
+                <h3>Password & Security</h3>
                 <div className="section-row">
                   <div className="form-entry">
                     <label>Verification Email</label>

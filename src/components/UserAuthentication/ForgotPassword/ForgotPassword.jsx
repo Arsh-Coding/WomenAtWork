@@ -1,18 +1,22 @@
 import React, { useState, useRef } from "react";
+import { Link } from "react-router-dom";
 import { resetPassword } from "../../../services/api"; // adjust the path if needed
 import { Toast } from "primereact/toast";
-import "./ForgotPassword.css";
+import AuthLayout from "../AuthLayout";
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState("");
   const toast = useRef(null);
   const [loading, setLoading] = useState(false);
+  // the address the last reset link was sent to, shown under the form
+  const [sentTo, setSentTo] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     try {
       await resetPassword(email);
+      setSentTo(email);
       toast.current.show({
         severity: "success",
         summary: "Success",
@@ -32,41 +36,52 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="fp-container">
+    <AuthLayout
+      eyebrow="Find Best Jobs at any location"
+      title={
+        <>
+          Discover <span>Best Jobs For</span> Career Growth
+        </>
+      }
+    >
       <Toast ref={toast} />
-      <div className="fp-card">
-        {/* Left side with image */}
-        <div className="fp-left"></div>
-
-        {/* Right side form */}
-        <div className="fp-right">
-          <div className="fp-wrapper">
-            <h2 className="fp-title">Forgot Password</h2>
-            <p className="fp-subtitle">
-              Enter your registered email to receive a reset link
-            </p>
-
-            <form onSubmit={handleSubmit}>
-              <input
-                type="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="fp-input"
-              />
-
-              <button type="submit" className="fp-button" disabled={loading}>
-                {loading ? "Sending..." : "Send Reset Link"}
-              </button>
-              <div className="fp-back-link">
-                <a href="/login">Back to Login</a>
-              </div>
-            </form>
-          </div>
-        </div>
+      <div className="auth-head">
+        <h1>Forgot Password</h1>
+        <p>Enter your registered email to receive a reset link</p>
       </div>
-    </div>
+
+      <form onSubmit={handleSubmit} className="auth-form">
+        <div className="auth-field">
+          <label htmlFor="fp-email">E-mail address</label>
+          <input
+            id="fp-email"
+            type="email"
+            autoComplete="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </div>
+
+        {sentTo && (
+          <p className="auth-notice" role="status">
+            Password reset email sent to <strong>{sentTo}</strong>. Check your
+            inbox!
+          </p>
+        )}
+
+        <button type="submit" className="auth-submit" disabled={loading}>
+          {loading ? "Sending..." : "Send Reset Link"}
+        </button>
+      </form>
+
+      <p className="auth-switch">
+        <Link to="/login" className="auth-link">
+          Back to Login
+        </Link>
+      </p>
+    </AuthLayout>
   );
 };
 

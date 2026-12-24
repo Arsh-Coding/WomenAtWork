@@ -1,20 +1,13 @@
-/* .jobs-manager-container */
-/* jobs-manager-container */
-/* jobs-manager-sidebar */
-/* jobs-mamager-form */
+/* Manage Jobs (employer) - layout comes from the shared shell in
+   Profile/Profile.css; the job form is styled in
+   EmployerRegister/employerForms.css. */
+.jobs-manager-form .applied-jobs {
+  margin-bottom: 32px;
+}
 
-.jobs-manager-container {
-  display: flex;
-  justify-content: space-between;
-  gap: 5vw;
-  margin-top: 10vh;
+.jobs-manager-loading {
+  margin: 120px auto;
+  color: var(--wiw-muted);
+  font-size: 15px;
+  text-align: center;
 }
-.jobs-manager-form {
-  display: grid;
-  width: 80%;
-  gap: 4vh;
-  margin-top: 4vh;
-}
-/* .jobs-manager-form .form-container {
-  margin-top: 0;
-} */

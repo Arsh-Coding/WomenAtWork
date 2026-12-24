@@ -1,5 +1,7 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { Link } from "react-router-dom";
+import { Inbox } from "lucide-react";
 import { fetchUserProfile } from "../../services/slices/profileSlice";
 import { fetchJobs, setJobs } from "../../services/slices/jobSlice";
 import JobCard from "../Job/jobComponent/JobCard";
@@ -47,7 +49,7 @@ const AppliedJobs = () => {
     <>
       <div className="profile-header">
         <h2>Applied Jobs</h2>
-        <div style={{ marginRight: "8vw", width: "fit-content" }}>
+        <div>
           <Breadcrumbs />
         </div>
       </div>
@@ -55,18 +57,27 @@ const AppliedJobs = () => {
         <div className="applied-jobs-sidebar">
           <ProfileSidebar />
         </div>
-        <div className="applied-jobs" style={{ width: "63%" }}>
-          <h1>Applied Jobs</h1>
+        <div className="applied-jobs">
+          <h1>Your applications</h1>
           {appliedJobList.length === 0 ? (
-            <p>No applied jobs found.</p>
-          ) : (
-            <div className="job-list">
-              {appliedJobList.length > 0 ? (
-                appliedJobList.map((job) => <JobCard key={job.id} job={job} />)
-              ) : (
-                <p>No jobs found matching your criteria.</p>
-              )}
+            <div className="applied-empty">
+              <Inbox size={36} aria-hidden="true" />
+              <h4>No applications yet</h4>
+              <p>Jobs you apply to will appear here so you can keep track of them.</p>
+              <Link to="/JobPage">Browse jobs</Link>
             </div>
+          ) : (
+            <>
+              <p>
+                {appliedJobList.length}{" "}
+                {appliedJobList.length === 1 ? "application" : "applications"}
+              </p>
+              <div className="job-list">
+                {appliedJobList.map((job) => (
+                  <JobCard key={job.id} job={job} />
+                ))}
+              </div>
+            </>
           )}
         </div>
       </div>

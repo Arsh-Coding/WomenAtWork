@@ -98,6 +98,17 @@ export const applyToJob = async (jobId, dateApplied) => {
 export const getPlans = async () => {
   return await httpGet(URLS.plans);
 };
+//membership (employers only)
+export const getMyMembership = async () => {
+  const res = await httpGet(URLS.myMembership, { headers: getAuthHeader() });
+  return res?.membership ?? null;
+};
+export const createMembershipOrder = async (planId) => {
+  return await httpPost(URLS.createMembershipOrder, { planId });
+};
+export const verifyMembershipPayment = async (payment) => {
+  return await httpPost(URLS.verifyMembershipPayment, payment);
+};
 //delete user profile
 export const deleteUserProfile = async () => {
   return await axiosInstance.delete(URLS.deleteProfile, {

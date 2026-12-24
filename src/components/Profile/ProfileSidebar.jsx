@@ -6,6 +6,16 @@ import { deleteUserProfile } from "../../services/api";
 import { ConfirmDialog } from "primereact/confirmdialog";
 import { confirmDialog } from "primereact/confirmdialog";
 import { Toast } from "primereact/toast";
+import {
+  LayoutDashboard,
+  UserRound,
+  FileText,
+  Building2,
+  BriefcaseBusiness,
+  CreditCard,
+  LogOut,
+  Trash2,
+} from "lucide-react";
 import "primereact/resources/themes/lara-light-indigo/theme.css";
 import "primereact/resources/primereact.min.css";
 import "./Profile.css";
@@ -108,95 +118,106 @@ const ProfileSidebar = () => {
     });
   };
 
+  const isEmployer = user?.role === "employer";
+  const menu = [
+    { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, paths: ["/dashboard"] },
+    {
+      to: "/dashboard/candidate%20profile",
+      label: "Edit Profile",
+      icon: UserRound,
+      paths: ["/dashboard/candidate%20profile"],
+    },
+    isEmployer
+      ? {
+          to: "/dashboard/company-details",
+          label: "Company Details",
+          icon: Building2,
+          paths: ["/dashboard/company-details"],
+        }
+      : {
+          to: "/dashboard/resumeUpload",
+          label: "Resume",
+          icon: FileText,
+          paths: ["/dashboard/resumeUpload"],
+        },
+    isEmployer
+      ? {
+          to: "/dashboard/Jobs-Manager",
+          label: "Manage Jobs",
+          icon: BriefcaseBusiness,
+          paths: ["/dashboard/Jobs-Manager"],
+        }
+      : {
+          to: "/dashboard/applied-jobs",
+          label: "Applied Jobs",
+          icon: BriefcaseBusiness,
+          paths: ["/dashboard/applied-jobs"],
+        },
+    { to: "/membership-plans", label: "Pricing Plans", icon: CreditCard, paths: ["/membership-plans"] },
+  ];
+
   return (
-    <div className="profile-sidebar">
+    <aside className="profile-sidebar">
       <Toast ref={toast} />
       <ConfirmDialog />
-      <img
-        src={user?.imageUrl || "/tommy shelby.png"}
-        alt="profile pic"
-        className="profile-pic"
-      />
-
-      <h3>{user?.username}</h3>
-      {/* <p>Full Name</p> */}
-      <p className="profile-percentage">
-        Profile <span>{profileCompletion}%</span>
-      </p>
-      <div className="progress-bar">
-        <div
-          className="progress"
-          style={{ width: `${profileCompletion}%` }}
-        ></div>
+      <div className="profile-sidebar-head">
+        <img
+          src={user?.imageUrl || "/tommy shelby.png"}
+          alt="profile pic"
+          className="profile-pic"
+        />
+        <h3>{user?.username}</h3>
+        {user?.role && (
+          <span className="profile-role">
+            {isEmployer ? "Employer" : "Candidate"}
+          </span>
+        )}
       </div>
-      <ul className="sidebar-menu">
+
+      <div className="profile-completion">
+        <p className="profile-percentage">
+          Profile complete <span>{profileCompletion}%</span>
+        </p>
         <div
-          style={{ borderBottom: "1px solid lightgrey", margin: "20px 0px" }}
+          className="progress-bar"
+          role="progressbar"
+          aria-valuenow={profileCompletion}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="Profile completion"
         >
-          <Link to="/dashboard">
-            <li className={currentPath === "/dashboard" ? "active" : ""}>
-              Dashboard
-            </li>
-          </Link>
-          <Link to="/dashboard/candidate%20profile">
-            <li
-              className={
-                currentPath === "/dashboard/candidate%20profile" ? "active" : ""
-              }
-            >
-              Edit Profile
-            </li>
-          </Link>
-          <Link
-            to={
-              user?.role === "employer"
-                ? "/dashboard/company-details"
-                : "/dashboard/resumeUpload"
-            }
-          >
-            <li
-              className={
-                currentPath === "/dashboard/resumeUpload" ||
-                currentPath === "/dashboard/company-details"
-                  ? "active"
-                  : ""
-              }
-            >
-              {user?.role === "employer" ? "Company Details" : "Resume"}
-            </li>
-          </Link>
-
-          <Link
-            to={
-              user?.role === "employer"
-                ? "/dashboard/Jobs-Manager"
-                : "/dashboard/applied-jobs"
-            }
-          >
-            <li
-              className={
-                currentPath === "/dashboard/applied-jobs" ||
-                currentPath === "/dashboard/Jobs-Manager"
-                  ? "active"
-                  : ""
-              }
-            >
-              {user?.role === "employer" ? "Manage Jobs" : "Applied Jobs"}
-            </li>
-          </Link>
-          <Link to="/membership-plans">
-            <li className={currentPath === "/membership-plans" ? "active" : ""}>
-              Pricing Plans
-            </li>
-          </Link>
+          <div className="progress" style={{ width: `${profileCompletion}%` }}></div>
         </div>
+      </div>
 
-        <li className="logout-btn-sidebar" onClick={handleLogout}>
+      <nav className="sidebar-menu" aria-label="Account">
+        {menu.map(({ to, label, icon: Icon, paths }) => {
+          const isActive = paths.includes(currentPath);
+          return (
+            <Link
+              key={label}
+              to={to}
+              className={`sidebar-link ${isActive ? "active" : ""}`}
+              aria-current={isActive ? "page" : undefined}
+            >
+              <Icon size={18} aria-hidden="true" />
+              {label}
+            </Link>
+          );
+        })}
+      </nav>
+
+      <div className="sidebar-actions">
+        <button type="button" className="sidebar-link logout-btn-sidebar" onClick={handleLogout}>
+          <LogOut size={18} aria-hidden="true" />
           Log Out
-        </li>
-        <li onClick={handleDeleteProfile}>Delete Profile</li>
-      </ul>
-    </div>
+        </button>
+        <button type="button" className="sidebar-link sidebar-danger" onClick={handleDeleteProfile}>
+          <Trash2 size={18} aria-hidden="true" />
+          Delete Profile
+        </button>
+      </div>
+    </aside>
   );
 };
 

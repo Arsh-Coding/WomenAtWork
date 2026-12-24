@@ -1,15 +1,17 @@
 import React, { useState, useRef } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { Toast } from "primereact/toast";
 import { httpPost } from "./api"; // adjust this if needed
 import { URLS } from "./urls";
-import "./ResetPassword.css";
+import AuthLayout from "../components/UserAuthentication/AuthLayout";
+import PasswordInput from "../components/UserAuthentication/PasswordInput";
 
 const ResetPassword = () => {
   const { token } = useParams();
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [done, setDone] = useState(false);
   const toastRef = useRef(null);
 
   const handleReset = async (e) => {
@@ -30,6 +32,7 @@ const ResetPassword = () => {
         newPassword,
       });
 
+      setDone(true);
       toastRef.current.show({
         severity: "success",
         summary: "Success",
@@ -49,32 +52,68 @@ const ResetPassword = () => {
   };
 
   return (
-    <div className="reset-password-container">
+    <AuthLayout
+      eyebrow="Find Best Jobs at any location"
+      title={
+        <>
+          Discover <span>Best Jobs For</span> Career Growth
+        </>
+      }
+    >
       <Toast ref={toastRef} />
-      <div className="reset-password-card">
-        <h2>Reset Your Password</h2>
+      <div className="auth-head">
+        <h1>Reset Your Password</h1>
         <p>Please enter your new password below</p>
-        <form onSubmit={handleReset}>
-          <input
-            type="password"
-            placeholder="Enter new password"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            required
-          />
-          <input
-            type="password"
-            placeholder="Confirm new password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            required
-          />
-          <button type="submit" disabled={loading}>
+      </div>
+
+      {done ? (
+        <>
+          <p className="auth-notice" role="status">
+            Password reset successfully. You can now log in with your new
+            password.
+          </p>
+          <Link to="/login" className="auth-submit">
+            Login
+          </Link>
+        </>
+      ) : (
+        <form onSubmit={handleReset} className="auth-form">
+          <div className="auth-field">
+            <label htmlFor="rp-new">New password</label>
+            <PasswordInput
+              id="rp-new"
+              autoComplete="new-password"
+              placeholder="Enter new password"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              required
+            />
+          </div>
+          <div className="auth-field">
+            <label htmlFor="rp-confirm">Confirm new password</label>
+            <PasswordInput
+              id="rp-confirm"
+              autoComplete="new-password"
+              placeholder="Confirm new password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              required
+            />
+          </div>
+          <button type="submit" className="auth-submit" disabled={loading}>
             {loading ? "Resetting..." : "Reset Password"}
           </button>
         </form>
-      </div>
-    </div>
+      )}
+
+      {!done && (
+        <p className="auth-switch">
+          <Link to="/login" className="auth-link">
+            Back to Login
+          </Link>
+        </p>
+      )}
+    </AuthLayout>
   );
 };
 

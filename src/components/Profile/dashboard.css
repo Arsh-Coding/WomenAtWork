@@ -1,140 +1,444 @@
-.user-card {
+/* ===============================================================
+   Dashboard page
+   (banner, shell and sidebar live in Profile.css)
+   =============================================================== */
+
+.main-dashboard-contentMain {
+  display: grid;
+  gap: 24px;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Shared dashboard card */
+.dash-card {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--wiw-border);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--wiw-shadow-sm);
+  font-family: "Noto Sans", sans-serif;
+}
+
+.dash-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.dash-card-head h3 {
   display: flex;
   align-items: center;
-  gap: 1vw;
+  gap: 8px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--wiw-ink);
+}
+
+.dash-card-head h3 svg {
+  color: var(--wiw-primary);
+}
+
+.dash-card-head p {
+  font-size: 12px;
+  color: var(--wiw-muted);
+}
+
+.dash-count {
+  min-width: 24px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--wiw-primary-soft);
+  color: var(--wiw-primary-deep);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.dash-empty {
+  display: grid;
+  place-items: center;
+  min-height: 160px;
+  padding: 24px;
+  border: 1px dashed var(--wiw-border);
+  border-radius: 16px;
+  background: #fcf9fd;
+  color: var(--wiw-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------
+   Welcome card
+---------------------------------------------------------------- */
+.user-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: none;
+  max-height: none;
+  height: auto;
+  padding: 28px;
   overflow: hidden;
-  background-color: #ffddb269;
-  border-radius: 10px;
-  padding: 1vw;
-  height: 100%;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  max-width: 500px;
-  max-height: 210px;
-  /* margin: 0 1rem; */
+  border: 1px solid rgba(191, 73, 179, 0.16);
+  border-radius: 24px;
+  background: linear-gradient(110deg, var(--wiw-primary-soft) 0%, #fff 65%);
+  box-shadow: var(--wiw-shadow-sm);
+  font-family: "Noto Sans", sans-serif;
+}
+
+.user-card::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -80px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 34px solid rgba(191, 73, 179, 0.06);
+  pointer-events: none;
+}
+
+.user-card-loading {
+  min-height: 140px;
+  justify-content: center;
+  color: var(--wiw-muted);
 }
 
 .user-avatar img {
-  width: 100px;
-  height: 100px;
+  display: block;
+  width: 88px;
+  height: 88px;
+  padding: 3px;
+  border: none;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #007bff;
+  background: var(--wiw-gradient);
 }
 
 .user-info {
   flex: 1;
+  min-width: 0;
+}
+
+.user-greeting {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--wiw-primary);
 }
 
 .user-info h2 {
-  margin: 0 0 10px;
-  font-size: 1.5rem;
-  color: #333;
+  margin: 2px 0 12px;
+  font-family: "Zilla Slab", serif;
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--wiw-ink);
 }
 
-.user-info p {
-  margin: 5px 0;
-  font-size: 0.95rem;
-  color: #555;
+.user-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-@media (max-width: 1024px) {
-  .main-dashboard {
-    flex-direction: column;
-    padding: 0 5vw;
-    margin-top: 1vh;
-  }
 
-  .main-dashboard-sidebar {
-    width: 100%;
-    margin-bottom: 20px;
-  }
+.user-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--wiw-muted);
+  overflow-wrap: anywhere;
+}
 
-  .main-dashboard-contentMain {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    width: 100%;
-  }
+.user-meta svg {
+  flex-shrink: 0;
+  color: var(--wiw-primary);
+}
 
-  .main-dashboard-contentMain > div {
-    width: 100%;
-  }
+.user-card-action {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  padding: 10px 20px;
+  border: 1.5px solid var(--wiw-primary);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--wiw-primary);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
 
-  .notifications,
-  .user-card {
-    width: 100%;
-    max-width: 100%;
-  }
+.user-card-action:hover {
+  background: var(--wiw-primary);
+  color: #fff;
+}
 
-  .css-3vow6v-MuiPaper-root-MuiCard-root {
-    max-width: 100% !important;
+/* ---------------------------------------------------------------
+   Stat tiles
+---------------------------------------------------------------- */
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat-tile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--wiw-border);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--wiw-shadow-sm);
+  font-family: "Noto Sans", sans-serif;
+}
+
+.stat-tile-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--wiw-primary-soft);
+  color: var(--wiw-primary);
+}
+
+.stat-tile-value {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  color: var(--wiw-ink);
+}
+
+.stat-tile-label {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--wiw-muted);
+}
+
+.stat-tile.is-highlight {
+  border-color: transparent;
+  background: var(--wiw-gradient);
+  box-shadow: var(--wiw-shadow-md);
+}
+
+.stat-tile.is-highlight .stat-tile-icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.stat-tile.is-highlight .stat-tile-value,
+.stat-tile.is-highlight .stat-tile-label {
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------
+   Chart + notifications row
+---------------------------------------------------------------- */
+.dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.notifications {
+  display: block;
+  max-width: none;
+  text-align: left;
+}
+
+.notification-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notification-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #fcf9fd;
+  transition: background-color 0.2s ease;
+}
+
+.notification-item:hover {
+  background: var(--wiw-primary-soft);
+}
+
+.notification-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(31, 31, 31, 0.06);
+}
+
+.notification-icon svg {
+  font-size: 20px !important;
+}
+
+.notification-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.notification-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--wiw-ink);
+}
+
+.notification-top time {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--wiw-muted);
+}
+
+.notification-message {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--wiw-muted);
+}
+
+/* ---------------------------------------------------------------
+   Responsive
+---------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .dash-grid {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 768px) {
-  .profile-header {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 15px;
-    margin-bottom: 0;
-  }
-
-  .profile-header h2 {
-    font-size: 20px;
-    margin-left: 0;
-  }
-
   .user-card {
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .user-card-action {
+    align-self: stretch;
     text-align: center;
   }
 
-  .user-avatar img {
-    width: 80px;
-    height: 80px;
+  .stat-tiles {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
-  .user-info h2 {
-    font-size: 1.2rem;
-  }
-
-  .user-info p {
-    font-size: 0.85rem;
-  }
-
-  .notifications h2 {
-    font-size: 1.2rem;
-    margin-bottom: 10px;
-  }
-
-  .notification-text {
-    font-size: 0.9rem;
+  .dash-card {
+    padding: 20px;
   }
 }
 
-@media (max-width: 480px) {
-  .user-card {
-    padding: 20px;
-  }
+/* ---------------------------------------------------------------
+   Membership card (employers)
+---------------------------------------------------------------- */
+.membership-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
 
-  .user-info h2 {
-    font-size: 1rem;
-  }
+.membership-card .dash-card-head {
+  margin-bottom: 0;
+}
 
-  .user-info p {
-    font-size: 0.75rem;
-  }
+.membership-plan-chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--wiw-gradient);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
 
-  .notifications {
-    padding: 10px;
-  }
+.membership-status,
+.membership-muted {
+  margin: 0;
+  color: var(--wiw-text);
+  font-size: 14px;
+}
 
-  .notification-text {
-    font-size: 0.85rem;
-  }
+.membership-muted {
+  color: var(--wiw-muted);
+}
 
-  .css-3vow6v-MuiPaper-root-MuiCard-root {
-    max-width: 100% !important;
-    margin-bottom: 20px;
-  }
+.membership-usage {
+  display: grid;
+  gap: 8px;
+}
+
+.membership-usage-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  color: var(--wiw-muted);
+  font-size: 13px;
+}
+
+.membership-usage-label strong {
+  color: var(--wiw-ink);
+  font-size: 14px;
+}
+
+.membership-meter {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f1e8f2;
+}
+
+.membership-meter span {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  border-radius: 999px;
+  background: var(--wiw-gradient);
+}
+
+.membership-warning {
+  margin: 0;
+  color: #a3203f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.membership-action {
+  align-self: flex-start;
 }

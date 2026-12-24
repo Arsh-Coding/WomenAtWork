@@ -1,10 +1,20 @@
 import React, { useState, useRef } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import { Toast } from "primereact/toast";
 import { signupUser } from "../../services/slices/authSlice";
+import AuthLayout from "../UserAuthentication/AuthLayout";
+import PasswordInput from "../UserAuthentication/PasswordInput";
 
+// Also holds the app-wide PrimeReact toast overrides
 import "./EmployerRegister.css";
+
+// Same benefits as the Pricing page
+const EMPLOYER_POINTS = [
+  "Simple Registration",
+  "Easy-To-Use Interfaces And Application Tracking System",
+  "Multiple Membership Plans To Fit Your Need",
+];
 
 const EmployerRegister = () => {
   const [formData, setFormData] = useState({
@@ -18,10 +28,10 @@ const EmployerRegister = () => {
     role: "employer",
     jobDescription: "employer",
   });
+  const [submitting, setSubmitting] = useState(false);
 
   const toast = useRef(null);
   const dispatch = useDispatch();
-  const { status, error } = useSelector((state) => state.auth);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -50,9 +60,14 @@ const EmployerRegister = () => {
     return false;
   };
 
+  const passwordsMismatch =
+    formData.confirmPassword !== "" &&
+    formData.password !== formData.confirmPassword;
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validateForm()) return;
+    if (submitting || !validateForm()) return;
+    setSubmitting(true);
     dispatch(signupUser(formData))
       .unwrap()
       .then(() => {
@@ -74,6 +89,7 @@ const EmployerRegister = () => {
         setTimeout(() => (window.location.href = "/company-details"), 2000);
       })
       .catch((error) => {
+        setSubmitting(false);
         toast.current.show({
           severity: "error",
           summary: "Error",
@@ -84,55 +100,66 @@ const EmployerRegister = () => {
   };
 
   return (
-    <div className="employer-register-container">
+    <AuthLayout
+      wide
+      eyebrow="For employers"
+      title="Post Jobs In Just A Few Clicks"
+      points={EMPLOYER_POINTS}
+    >
       <Toast ref={toast} />
-      <div className="employer-register-left">
-        <div className="employer-illustration">
-          <div className="employer-image"></div>
-          <div className="employer-arrows">
-            <div className="arrow purple"></div>
-            <div className="arrow orange"></div>
-            <div className="arrow yellow"></div>
-          </div>
-        </div>
+      <div className="auth-head">
+        <h1>Employers Sign Up</h1>
+        <p>Enter your details below</p>
       </div>
-      <div className="employer-register-right">
-        <div className="employer-form-wrapper">
-          <h2>Employers Sign Up</h2>
-          <p>Enter your details below</p>
-          <form onSubmit={handleSubmit} className="employer-form">
-            <label>Full Name</label>
+
+      <form onSubmit={handleSubmit} className="auth-form">
+        <div className="auth-grid">
+          <div className="auth-field">
+            <label htmlFor="emp-name">Full Name</label>
             <input
+              id="emp-name"
               type="text"
               name="username"
+              autoComplete="name"
               placeholder="Enter your Full Name"
               value={formData.username}
               onChange={handleChange}
               required
             />
+          </div>
 
-            <label>Email Address</label>
+          <div className="auth-field">
+            <label htmlFor="emp-email">Email Address</label>
             <input
+              id="emp-email"
               type="email"
               name="email"
+              autoComplete="email"
               placeholder="Enter your Email"
               value={formData.email}
               onChange={handleChange}
               required
             />
+          </div>
 
-            <label>Company Name</label>
+          <div className="auth-field">
+            <label htmlFor="emp-company-name">Company Name</label>
             <input
+              id="emp-company-name"
               type="text"
               name="companyName"
+              autoComplete="organization"
               placeholder="Enter your Company Name"
               value={formData.companyName}
               onChange={handleChange}
               required
             />
+          </div>
 
-            <label>Company ID</label>
+          <div className="auth-field">
+            <label htmlFor="emp-company-id">Company ID</label>
             <input
+              id="emp-company-id"
               type="text"
               name="companyId"
               placeholder="Enter Company ID"
@@ -140,57 +167,81 @@ const EmployerRegister = () => {
               onChange={handleChange}
               required
             />
+          </div>
 
-            <label>Phone</label>
+          <div className="auth-field auth-field--full">
+            <label htmlFor="emp-phone">Phone</label>
             <input
+              id="emp-phone"
               type="tel"
               name="phone"
+              autoComplete="tel"
               placeholder="Enter Phone Number"
               value={formData.phone}
               onChange={handleChange}
               required
             />
+          </div>
 
-            <label>Password</label>
-            <input
-              type="password"
+          <div className="auth-field">
+            <label htmlFor="emp-password">Password</label>
+            <PasswordInput
+              id="emp-password"
               name="password"
+              autoComplete="new-password"
               placeholder="Password"
               value={formData.password}
               onChange={handleChange}
               required
             />
+          </div>
 
-            <label>Confirm Password</label>
-            <input
-              type="password"
+          <div className="auth-field">
+            <label htmlFor="emp-confirm">Confirm Password</label>
+            <PasswordInput
+              id="emp-confirm"
               name="confirmPassword"
+              autoComplete="new-password"
               placeholder="Confirm Password"
               value={formData.confirmPassword}
               onChange={handleChange}
+              aria-invalid={passwordsMismatch}
+              aria-describedby={
+                passwordsMismatch ? "emp-confirm-error" : undefined
+              }
               required
             />
-
-            <div className="employer-btn-container">
-              <button type="submit" className="employer-btn">
-                Sign Up
-              </button>
-              {/* Social sign-up disabled until Google/LinkedIn auth is implemented
-              <div className="social-login">
-                <p>Sign Up With</p>
-                <button className="linkedin">LinkedIn</button>
-                <button className="google">Google</button>
-              </div>
-              */}
-            </div>
-          </form>
-
-          <p className="employer-login-link">
-            Already have an account? <Link to="/login">SignIn here</Link>
-          </p>
+          </div>
+          {passwordsMismatch && (
+            <p
+              id="emp-confirm-error"
+              className="auth-hint auth-hint--error auth-field--full"
+              role="alert"
+            >
+              Passwords do not match
+            </p>
+          )}
         </div>
-      </div>
-    </div>
+
+        <button type="submit" className="auth-submit" disabled={submitting}>
+          {submitting ? "Signing up..." : "Sign Up"}
+        </button>
+        {/* Social sign-up disabled until Google/LinkedIn auth is implemented */}
+      </form>
+
+      <p className="auth-switch">
+        Already have an account?{" "}
+        <Link to="/login" className="auth-link">
+          Login
+        </Link>
+      </p>
+      <p className="auth-switch">
+        Looking for a job?{" "}
+        <Link to="/signup" className="auth-link">
+          Sign up as a job seeker
+        </Link>
+      </p>
+    </AuthLayout>
   );
 };
 

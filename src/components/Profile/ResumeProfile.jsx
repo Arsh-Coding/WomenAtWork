@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { CloudUpload, ArrowLeft } from "lucide-react";
 import ProfileSidebar from "./ProfileSidebar";
 import profileData from "./data/profileData";
 import Breadcrumbs from "../BreadCrumbs/Breadcrumbs";
@@ -51,11 +52,13 @@ const ResumeUpload = () => {
     }
   };
 
+  const previewUrl = fileUrl || user?.resumeUrl;
+
   return (
     <>
       <div className="profile-header">
         <h2>Resume</h2>
-        <div style={{ marginRight: "8vw", width: "fit-content" }}>
+        <div>
           <Breadcrumbs />
         </div>
       </div>
@@ -65,37 +68,56 @@ const ResumeUpload = () => {
         </div>
         <div className="profile-resume-main">
           <h2>Upload Resume</h2>
-          <div>
-            <input
-              className="fileChangeInput"
-              type="file"
-              accept=".pdf,.doc,.docx"
-              onChange={handleFileChange}
-            />
-            <button className="save-btn-profile" onClick={uploadResume}>
+          <p className="resume-hint">
+            Employers see this file when you apply. PDF, DOC or DOCX.
+          </p>
+
+          <div className="resume-upload">
+            <span className="resume-upload-icon">
+              <CloudUpload size={24} aria-hidden="true" />
+            </span>
+            <div className="resume-upload-text">
+              <strong>
+                {selectedFile ? selectedFile.name : "Choose a file to upload"}
+              </strong>
+              <span>
+                {selectedFile
+                  ? `${Math.max(1, Math.round(selectedFile.size / 1024))} KB`
+                  : "No file selected yet"}
+              </span>
+            </div>
+            <label className="resume-choose">
+              {selectedFile ? "Change file" : "Browse"}
+              <input
+                className="fileChangeInput"
+                type="file"
+                accept=".pdf,.doc,.docx"
+                onChange={handleFileChange}
+              />
+            </label>
+            <button
+              className="save-btn-profile"
+              onClick={uploadResume}
+              disabled={!selectedFile}
+            >
               Upload Resume
             </button>
           </div>
-          {user?.resumeUrl ? (
-            <iframe
-              src={user?.resumeUrl || fileUrl}
-              title="Resume Preview"
-              width={600}
-              height={500}
-            />
-          ) : (
-            <img
-              src="/resumedefault.png"
-              alt="Resume Preview"
-              width={500}
-              height={600}
-            />
-          )}
+
+          <div className="resume-preview-frame">
+            {previewUrl ? (
+              <iframe src={previewUrl} title="Resume Preview" />
+            ) : (
+              <img src="/resumedefault.png" alt="Resume Preview" />
+            )}
+          </div>
+
           <button
             className="resume-submit-btn"
-            onClick={() => navigate("/candidate profile")}
+            onClick={() => navigate("/dashboard/candidate%20profile")}
           >
-            Go Back
+            <ArrowLeft size={16} aria-hidden="true" />
+            Back to profile
           </button>
         </div>
       </div>

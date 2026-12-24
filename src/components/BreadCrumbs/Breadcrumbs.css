@@ -34,8 +34,4 @@
   flex-wrap: wrap;
   color: white;
 }
-@media (max-width: 768px) {
-  .profile-header {
-    margin-top: 10vh;
-  }
-}
+/* page banner spacing lives in Profile/Profile.css */

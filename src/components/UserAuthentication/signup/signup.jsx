@@ -1,9 +1,12 @@
 import React, { useState, useRef } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import { Toast } from "primereact/toast";
 import { signupUser } from "../../../services/slices/authSlice";
+import AuthLayout from "../AuthLayout";
+import PasswordInput from "../PasswordInput";
 
+// Also holds the app-wide PrimeReact toast overrides
 import "./SignupPage.css";
 
 const SignupPage = () => {
@@ -13,10 +16,10 @@ const SignupPage = () => {
     password: "",
     confirmPassword: "",
   });
+  const [submitting, setSubmitting] = useState(false);
 
   const toast = useRef(null);
   const dispatch = useDispatch();
-  const { status, error } = useSelector((state) => state.auth);
 
   // Handle input changes
   const handleChange = (e) => {
@@ -42,16 +45,23 @@ const SignupPage = () => {
     return false;
   };
 
+  const passwordsMismatch =
+    formData.confirmPassword !== "" &&
+    formData.password !== formData.confirmPassword;
+
   // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting || !validateForm()) return;
+    setSubmitting(true);
+
     dispatch(signupUser(formData))
       .unwrap()
       .then(() => {
         toast.current.show({
           severity: "success",
           summary: "Success",
-          detail: "SignUp Successfull!",
+          detail: "Sign Up Successful!",
           life: 3000,
         });
         setFormData({
@@ -63,6 +73,7 @@ const SignupPage = () => {
         setTimeout(() => (window.location.href = "/"), 2000);
       })
       .catch((error) => {
+        setSubmitting(false);
         toast.current.show({
           severity: "error",
           summary: "Error",
@@ -73,120 +84,106 @@ const SignupPage = () => {
   };
 
   return (
-    <div className="signup-container">
+    <AuthLayout
+      eyebrow="Find Best Jobs at any location"
+      title={
+        <>
+          Discover <span>Best Jobs For</span> Career Growth
+        </>
+      }
+    >
       <Toast ref={toast} />
-      <div className="signup-left">
-        <div className="illustration">
-          <div className="woman-with-telescope"></div>
-          <div className="arrows">
-            <div className="arrow purple"></div>
-            <div className="arrow orange"></div>
-            <div className="arrow yellow"></div>
-          </div>
+      <div className="auth-head">
+        <h1>Sign Up</h1>
+        <p>Enter your details below</p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="auth-form">
+        <div className="auth-field">
+          <label htmlFor="signup-name">Full Name</label>
+          <input
+            id="signup-name"
+            type="text"
+            name="username"
+            autoComplete="name"
+            placeholder="Enter your Full Name"
+            value={formData.username}
+            onChange={handleChange}
+            required
+          />
         </div>
-      </div>
 
-      <div className="signup-right">
-        <div className="form-wrapper">
-          <h2 className="sr-h2">Sign Up</h2>
-          <p className="sr-p">Enter your details below</p>
-          <form onSubmit={handleSubmit} className="login-form">
-            <p
-              style={{
-                margin: "2px 0 2px 10px",
-                color: "rgba(107, 107, 107, 1)",
-              }}
-            >
-              Full Name
-            </p>
-            <input
-              type="text"
-              name="username"
-              placeholder="Enter your Full Name"
-              value={formData.username}
-              onChange={handleChange}
-              required
-            />
-            <p
-              style={{
-                margin: "2px 0 2px 10px",
-                color: "rgba(107, 107, 107, 1)",
-              }}
-            >
-              E-mail address
-            </p>
-            <input
-              type="email"
-              name="email"
-              placeholder="Enter your Email Address"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-            <p
-              style={{
-                margin: "2px 0 2px 10px",
-                color: "rgba(107, 107, 107, 1)",
-              }}
-            >
-              Password
-            </p>
-            <input
-              type="password"
-              name="password"
-              placeholder="Enter your Password"
-              value={formData.password}
-              onChange={handleChange}
-              required
-            />
-            <p
-              style={{
-                margin: "2px 0 2px 10px",
-                color: "rgba(107, 107, 107, 1)",
-              }}
-            >
-              confirm Password
-            </p>
-            <input
-              type="password"
-              name="confirmPassword"
-              placeholder="Re-Enter your Password"
-              value={formData.confirmPassword}
-              onChange={handleChange}
-              required
-            />
+        <div className="auth-field">
+          <label htmlFor="signup-email">E-mail address</label>
+          <input
+            id="signup-email"
+            type="email"
+            name="email"
+            autoComplete="email"
+            placeholder="Enter your Email Address"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-            <div className="numberContainer">
-              <button className="loginbtn" type="submit">
-                Sign Up
-              </button>
-              {/* Social login disabled until Google/LinkedIn auth is implemented
-              <div className="social-login">
-                <p>Login With</p>
-                <div className="linkedin">LinkedIn</div>
-                <div className="google">Google</div>
-              </div>
-              */}
-            </div>
-            <p className="login-link" style={{ textAlign: "center" }}>
-              already having an account?{" "}
-              <span>
-                <Link to="/login">SignIn here</Link>
-              </span>
-            </p>
-            <Link
-              to="/EmployerRegister"
-              className="employer-register-link"
-              style={{ textAlign: "center" }}
-            >
-              <button type="button" className="employer-btn">
-                Or Register as Employer
-              </button>
-            </Link>
-          </form>
-        </div>  
-      </div>
-    </div>
+        <div className="auth-field">
+          <label htmlFor="signup-password">Password</label>
+          <PasswordInput
+            id="signup-password"
+            name="password"
+            autoComplete="new-password"
+            placeholder="Enter your Password"
+            value={formData.password}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <div className="auth-field">
+          <label htmlFor="signup-confirm">Confirm Password</label>
+          <PasswordInput
+            id="signup-confirm"
+            name="confirmPassword"
+            autoComplete="new-password"
+            placeholder="Re-Enter your Password"
+            value={formData.confirmPassword}
+            onChange={handleChange}
+            aria-invalid={passwordsMismatch}
+            aria-describedby={
+              passwordsMismatch ? "signup-confirm-error" : undefined
+            }
+            required
+          />
+        </div>
+        {passwordsMismatch && (
+          <p
+            id="signup-confirm-error"
+            className="auth-hint auth-hint--error"
+            role="alert"
+          >
+            Passwords do not match
+          </p>
+        )}
+
+        <button className="auth-submit" type="submit" disabled={submitting}>
+          {submitting ? "Signing up..." : "Sign Up"}
+        </button>
+        {/* Social login disabled until Google/LinkedIn auth is implemented */}
+      </form>
+
+      <p className="auth-switch">
+        Already have an account?{" "}
+        <Link to="/login" className="auth-link">
+          Login
+        </Link>
+      </p>
+
+      <div className="auth-divider">or</div>
+      <Link to="/EmployerRegister" className="auth-secondary">
+        Register as Employer
+      </Link>
+    </AuthLayout>
   );
 };
 
